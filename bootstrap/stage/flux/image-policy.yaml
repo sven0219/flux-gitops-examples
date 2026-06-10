@@ -1,0 +1,11 @@
+apiVersion: image.toolkit.fluxcd.io/v1beta2
+kind: ImagePolicy
+metadata:
+  name: workload01-stage
+  namespace: flux-system
+spec:
+  imageRepositoryRef:
+    name: workload01-stage
+  policy:
+    semver:
+      range: ">=0.1.0 <1.0.0"

@@ -1,0 +1,4 @@
+creation_rules:
+  - path_regex: environments/[^/]+/[^/]+/secrets/.*\.enc\.ya?ml$
+    encrypted_regex: '^(data|stringData)$'
+    age: age1placeholder0000000000000000000000000000000000000000000000

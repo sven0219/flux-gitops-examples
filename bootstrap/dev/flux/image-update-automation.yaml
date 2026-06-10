@@ -1,0 +1,23 @@
+apiVersion: image.toolkit.fluxcd.io/v1beta2
+kind: ImageUpdateAutomation
+metadata:
+  name: workload01-dev
+  namespace: flux-system
+spec:
+  interval: 10m
+  sourceRef:
+    kind: GitRepository
+    name: gitops-repo
+  git:
+    checkout:
+      ref:
+        branch: main
+    commit:
+      authorName: flux-bot
+      authorEmail: flux-bot@example.invalid
+      messageTemplate: "chore(images): update workload01-dev"
+    push:
+      branch: main
+  update:
+    path: ./environments/dev
+    strategy: Setters

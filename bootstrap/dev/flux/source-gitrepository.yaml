@@ -1,0 +1,12 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: gitops-repo
+  namespace: flux-system
+spec:
+  interval: 1m
+  url: ssh://git@example.invalid/org/component01-gitops.git
+  ref:
+    branch: main
+  secretRef:
+    name: gitops-repo-auth

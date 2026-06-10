@@ -1,0 +1,3 @@
+*.agekey
+.ssh/
+.DS_Store

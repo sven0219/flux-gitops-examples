@@ -1,0 +1,24 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: dev-workloads
+  namespace: flux-system
+spec:
+  interval: 5m
+  timeout: 2m
+  retryInterval: 1m
+  path: ./environments/dev
+  prune: true
+  wait: true
+  sourceRef:
+    kind: GitRepository
+    name: gitops-repo
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age-workload01-dev
+  healthChecks:
+    - apiVersion: apps/v1
+      kind: Deployment
+      name: workload01
+      namespace: workload01-dev
