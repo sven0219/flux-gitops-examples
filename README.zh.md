@@ -152,3 +152,23 @@ kubectl kustomize bootstrap/prod/flux
 2. 创建或更新 age key，并修改 `.sops.yaml`。
 3. 把 `bootstrap/<env>/flux/` 应用到对应集群。
 4. 用 SOPS 加密后，把 secret 放到 `environments/<env>/<workload>/secrets/`。
+
+## 基于这个模板创建新 Flux 项目
+
+如果你想基于这个仓库新建一个 Flux GitOps 项目：
+
+1. 先把这个仓库复制或 fork 到一个新的 Git 仓库。
+2. 如果你的工作负载名称不是 `workload01`，就把所有相关引用一起替换掉，包括路径、清单和 README。
+3. 把占位符域名、镜像仓库和 Git 地址替换成真实值。
+4. 生成你自己的 age key，并更新 `.sops.yaml`。
+5. 按你的新 Git 仓库地址创建 `gitops-repo-auth`。
+6. 运行 `kubectl kustomize environments/dev`、`environments/stage`、`environments/prod`，再检查对应的 `bootstrap/<env>/flux`。
+7. 把对应环境的 `bootstrap/<env>/flux/` 应用到各自集群。
+
+如果你的项目有多个组件：
+
+1. 每个可复用基础单独放在 `components/` 下自己的目录里，例如 `components/api/`、`components/web/`。
+2. 每个环境下的 overlay 按组件分别放到 `environments/<env>/<component>/`。
+3. 把共享的环境级配置保留在 `environments/<env>/kustomization.yaml`，并在这里统一引用所有组件 overlay。
+4. 组件自己的配置、密钥和 ingress 规则尽量放在该组件 overlay 附近，保证发布路径清晰。
+5. 所有环境继续沿用同一套 bootstrap 结构，只需要变更引用的组件列表。

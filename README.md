@@ -154,3 +154,23 @@ kubectl kustomize bootstrap/prod/flux
 2. Create or update your age keys and `.sops.yaml`.
 3. Apply `bootstrap/<env>/flux/` to the target cluster.
 4. Encrypt secrets with SOPS and place them under `environments/<env>/<workload>/secrets/`.
+
+## Create A New Flux Project
+
+If you want to start a new Flux GitOps repo from this template:
+
+1. Copy or fork this repository into a new Git repo.
+2. Rename `workload01` everywhere you need a different workload name, including paths, manifests, and README references.
+3. Replace the placeholder domains, registry, and Git URL with your real values.
+4. Generate your own age key and update `.sops.yaml`.
+5. Create `gitops-repo-auth` for your new Git repo URL.
+6. Run `kubectl kustomize environments/dev`, `environments/stage`, `environments/prod`, and the matching `bootstrap/<env>/flux` paths.
+7. Apply the relevant `bootstrap/<env>/flux/` directory to each cluster.
+
+If your project has multiple components:
+
+1. Put each reusable base under its own directory in `components/`, for example `components/api/` and `components/web/`.
+2. Put each environment overlay under the matching `environments/<env>/<component>/` path.
+3. Keep shared environment settings at `environments/<env>/kustomization.yaml` and include all component overlays there.
+4. Keep component-specific config, secrets, and ingress rules next to that component's overlay so promotion stays explicit.
+5. Use the same bootstrap pattern for every environment; only the referenced component list changes.
